@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+WTF/
+*.log
+WoWChatLog*.txt
+WoWCombatLog*.txt

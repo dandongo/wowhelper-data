@@ -1,0 +1,12 @@
+{
+  "kind": "flightpath",
+  "zone": "The Barrens",
+  "node": "Crossroads",
+  "npc": "Devrak",
+  "coords": [51.5, 30.3],
+  "faction": "Horde",
+  "connects_to": ["Orgrimmar", "Thunder Bluff", "Ratchet"],
+  "evidence": "Example only: replace with what you saw in game.",
+  "verified": "2026-12-12",
+  "by": "your-github-login"
+}

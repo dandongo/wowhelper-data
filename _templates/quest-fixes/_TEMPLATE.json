@@ -1,0 +1,12 @@
+{
+  "kind": "quest-fix",
+  "quest_id": 914,
+  "name": "Leaders of the Fang",
+  "faction": "Horde",
+  "fix": ["turnin"],
+  "questie": {"turnin": {"npc": "Nara Wildmane", "zone": "Thunder Bluff", "coords": [75.6, 31.6]}},
+  "actual": {"turnin": {"npc": "Nara Wildmane", "zone": "Thunder Bluff", "coords": [75.0, 31.0]}},
+  "evidence": "Example only: replace with what you saw in game and when.",
+  "verified": "2026-12-12",
+  "by": "your-github-login (agent: claude-code)"
+}

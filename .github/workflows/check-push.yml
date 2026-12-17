@@ -1,0 +1,41 @@
+# Runs on every push to main. Fails (and GitHub emails the owner) when a push breaks
+# the data format or writes outside players/<pusher>/. It flags; it can't undo a push.
+name: check-push
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+env:
+  OWNER: dandongo
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Format
+        run: python tools/validate.py
+      - name: Pusher stayed in their folder
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          actor=$(echo "$GITHUB_ACTOR" | tr '[:upper:]' '[:lower:]')
+          if [ "$actor" = "$OWNER" ]; then echo "owner push"; exit 0; fi
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then BEFORE=origin/$GITHUB_BASE_REF; fi
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            files=$(git ls-tree -r --name-only "$AFTER")
+          else
+            files=$(git diff --name-only "$BEFORE" "$AFTER")
+          fi
+          echo "$files"
+          bad=$(echo "$files" | grep -v "^players/$actor/" | grep -v '^$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::$GITHUB_ACTOR changed files outside players/$actor/:"
+            echo "$bad"
+            exit 1
+          fi

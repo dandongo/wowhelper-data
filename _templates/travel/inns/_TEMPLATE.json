@@ -1,0 +1,11 @@
+{
+  "kind": "inn",
+  "zone": "The Barrens",
+  "town": "The Crossroads",
+  "npc": "Innkeeper Boorand Plainswind",
+  "coords": [51.9, 29.9],
+  "faction": "Horde",
+  "evidence": "Example only: replace with what you saw in game.",
+  "verified": "2026-12-12",
+  "by": "your-github-login"
+}

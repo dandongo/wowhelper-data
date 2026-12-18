@@ -4,3 +4,5 @@ WTF/
 *.log
 WoWChatLog*.txt
 WoWCombatLog*.txt
+
+protocol_tree.txt
